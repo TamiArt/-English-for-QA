@@ -1,9 +1,9 @@
-import { ChevronDown, GraduationCap } from 'lucide-react';
+import { ChevronDown, GraduationCap, Headphones } from 'lucide-react';
 import { useState } from 'react';
 import { programLessons } from '../../data/programLessons';
 import { LessonDetails } from './LessonDetails';
 
-export const LessonProgramPanel = () => {
+export const LessonProgramPanel = ({ onAudio }: { onAudio: (lessonId?: number) => void }) => {
   const [openSection, setOpenSection] = useState<number | null>(null);
 
   return (
@@ -13,6 +13,7 @@ export const LessonProgramPanel = () => {
         <div>
           <h1>Программа обучения</h1>
           <p>Правила, примеры и упражнения от первых букв до английского для работы в IT.</p>
+          <button className="button button-soft program-listen" type="button" onClick={() => onAudio()}><Headphones size={17} /> Слушать программу</button>
         </div>
       </div>
       <div className="program-sections">
@@ -24,7 +25,7 @@ export const LessonProgramPanel = () => {
                 <span><small>Урок {String(lesson.id).padStart(2, '0')} · {lesson.level}</small><strong>{lesson.title}</strong></span>
                 <ChevronDown size={18} />
               </button>
-              {isOpen && <div className="program-body"><LessonDetails lesson={lesson} /></div>}
+              {isOpen && <div className="program-body"><button className="button button-soft program-listen-lesson" type="button" onClick={() => onAudio(lesson.id)}><Headphones size={17} /> Слушать этот урок</button><LessonDetails lesson={lesson} /></div>}
             </article>
           );
         })}

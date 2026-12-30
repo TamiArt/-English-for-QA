@@ -5,6 +5,7 @@ import { pronounSections } from './grammar/pronouns';
 import { prepositionSections } from './grammar/prepositions';
 import { comparisonAndVerbSections } from './grammar/comparisonAndVerbs';
 import { nounSections } from './grammar/nouns';
+import { partsOfSpeechSections } from './grammar/partsOfSpeech';
 import { articleSections, existenceSections, auxiliarySections } from './grammar/foundation';
 
 const sectionHeading = /^(Шаг\s+\d+\..+|Тема:.+|Длительные времена.+|Модальные глаголы.+|Модальные слова.+|Условное предложение.+|Глаголы состояния.+|Глаголы действия.+|Глаголы речи.+|Глаголы конструкции.+|Глаголы герундия.+)/;
@@ -81,11 +82,13 @@ const parsedLessons: Lesson[] = parseProgram(lessonSource).map((section, index) 
   title: getDisplayTitle(section.title),
   ...getLessonExplanation(section.title),
   level: getLevel(`${section.title} ${section.content}`),
-  duration: `${Math.max(12, Math.min(35, Math.round(section.content.length / 180)))} мин`,
+  duration: section.title.startsWith('Тема: Части речи') ? '25 мин' : `${Math.max(12, Math.min(35, Math.round(section.content.length / 180)))} мин`,
   accent: accents[index % accents.length],
   module: index < 6 ? 'Старт · программа' : index < 11 ? 'Грамматический фундамент' : 'Продвинутые конструкции',
   audioItems: getAudioItems(section.content, section.title),
-  programContent: section.content.trim(),
+  ...(section.title.startsWith('Тема: Части речи')
+    ? { grammarSections: partsOfSpeechSections }
+    : { programContent: section.content.trim() }),
 }));
 
 const pronounsLesson: Lesson = {

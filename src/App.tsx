@@ -9,6 +9,7 @@ import { Topbar } from './components/layout/Topbar';
 import { useProgress } from './hooks/useProgress';
 import { useAccount } from './hooks/useAccount';
 import { useTelegram } from './hooks/useTelegram';
+const AudioTextbook = lazy(() => import('./components/lesson/AudioTextbook').then((module) => ({ default: module.AudioTextbook })));
 
 const panelFallback = (label: string): ReactNode => (
   <div className="panel-loading" role="status" aria-live="polite">{label}</div>
@@ -26,6 +27,17 @@ function LearningApp({ account }: { account: ReturnType<typeof useAccount> }) {
 
   const [active, setActive] = useState('Обзор');
   const [accountOpen, setAccountOpen] = useState(false);
+  const [audioOpen, setAudioOpen] = useState(false);
+  const [audioStartId, setAudioStartId] = useState<number>();
+  const [audioSession, setAudioSession] = useState(0);
+  const openAudio = (lessonId?: number) => {
+    if (lessonId !== undefined) {
+      setAudioStartId(lessonId);
+      setAudioSession((session) => session + 1);
+    }
+    setAudioOpen(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -81,7 +93,13 @@ function LearningApp({ account }: { account: ReturnType<typeof useAccount> }) {
           onAccount={() => setAccountOpen(true)}
           onMenu={() => setMobileMenuOpen((open) => !open)}
           menuOpen={mobileMenuOpen}
+          onAudio={() => openAudio()}
+          audioOpen={audioOpen}
         />
+
+        {audioOpen && <Suspense fallback={panelFallback('Загружаем аудиоучебник…')}>
+          <AudioTextbook key={audioSession} onClose={() => { setAudioOpen(false); setAudioStartId(undefined); }} startLessonId={audioStartId} />
+        </Suspense>}
 
         {!storageAvailable && <p role="alert">Хранилище браузера недоступно. Прогресс может не сохраниться после обновления страницы.</p>}
 
@@ -91,7 +109,7 @@ function LearningApp({ account }: { account: ReturnType<typeof useAccount> }) {
           </Suspense>
         ) : showProgram ? (
           <Suspense fallback={panelFallback('Загружаем программу…')}>
-            <LessonProgramPanel />
+            <LessonProgramPanel onAudio={openAudio} />
           </Suspense>
         ) : (
           <Suspense fallback={panelFallback('Загружаем обучение…')}>
