@@ -1,6 +1,9 @@
 import lessonSource from '../components/lessons_programm/lesson.txt?raw';
 import type { Lesson } from './lessons';
 import { getLessonExplanation } from './lessonExplanations';
+import { pronounSections } from './grammar/pronouns';
+import { prepositionSections } from './grammar/prepositions';
+import { comparisonAndVerbSections } from './grammar/comparisonAndVerbs';
 
 const sectionHeading = /^(Шаг\s+\d+\..+|Тема:.+|Длительные времена.+|Модальные глаголы.+|Модальные слова.+|Условное предложение.+|Глаголы состояния.+|Глаголы действия.+|Глаголы речи.+|Глаголы конструкции.+|Глаголы герундия.+)/;
 const accents = ['coral', 'blue', 'gold', 'mint', 'violet'];
@@ -86,13 +89,14 @@ const parsedLessons: Lesson[] = parseProgram(lessonSource).map((section, index) 
 const pronounsLesson: Lesson = {
   id: 4,
   title: 'Местоимения',
-  caption: 'Кто выполняет действие и кому оно адресовано',
+  caption: 'Личные, притяжательные и возвратные формы',
   level: 'A1',
-  duration: '18 мин',
+  duration: '25 мин',
   accent: 'blue',
   module: 'Старт · программа',
   explanation: 'Местоимение заменяет имя или название. Если оно отвечает на вопрос «кто?», используем I, you, he, she, it, we, they. Если действие направлено на кого-то («кого?», «кому?»), выбираем me, you, him, her, it, us, them. Например: She helps me — она помогает мне.',
-  formula: 'I / you / he / she / it / we / they · me / him / her / us / them',
+  formula: 'I → me → my → mine → myself',
+  grammarSections: pronounSections,
   examples: [{ en: 'She helps me. They know us.', ru: 'Она помогает мне. Они знают нас.' }],
   practice: 'Составь по одному предложению с I, he, she, we и they, затем составь фразы с me, him, her, us, them.',
   tip: 'Когда действие направлено на человека, используй me/him/her/us/them: help me — помоги мне.',
@@ -186,18 +190,19 @@ const foundationLessons: Lesson[] = [
   {
     id: 104,
     title: 'Предлоги, сравнение и частые неправильные глаголы',
-    caption: 'Маленькие слова, которые сильно меняют смысл',
+    caption: 'IN / ON / AT, движение, степени сравнения, 30 глаголов',
     level: 'A2',
-    duration: '24 мин',
+    duration: '45 мин',
     accent: 'coral',
     module: 'Грамматический фундамент',
     explanation: 'Предлоги показывают место, время или связь между словами. Их лучше учить в готовых сочетаниях: work on a project, work at a company, work from home, interested in testing, responsible for QA. Для сравнения: faster than, more reliable than, the most useful. Неправильные глаголы нельзя строить через -ed: go → went → gone, write → wrote → written, find → found → found.',
-    formula: 'work on · responsible for · interested in · -er + than · more + adjective + than',
+    formula: 'IN — период/внутри · ON — день/поверхность · AT — точка/момент',
+    grammarSections: [...prepositionSections, ...comparisonAndVerbSections],
     examples: [
       { en: 'This tool is more reliable than the old one.', ru: 'Этот инструмент надёжнее старого.' },
       { en: 'I am responsible for regression testing.', ru: 'Я отвечаю за регрессионное тестирование.' },
     ],
-    practice: 'Выучи десять неправильных глаголов в трёх формах и составь пять сравнений.',
+    practice: 'Выполни задания в пяти разделах. Затем выбери 10 неправильных глаголов и составь с ними предложения в Present Simple, Past Simple и Present Perfect.',
     tip: 'Учи предлог вместе со словом: depend on, look for, listen to, wait for.',
     check: { question: 'Как сказать «быстрее, чем»?', answer: 'faster than.' },
   },

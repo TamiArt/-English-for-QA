@@ -2,6 +2,7 @@ import type { Lesson } from '../../data/lessons';
 import { useSpeech } from '../../hooks/useSpeech';
 import { SpeechButton } from '../ui/SpeechButton';
 import { getTable, ProgramTableView } from './ProgramTable';
+import { GrammarSections } from './GrammarSections';
 
 export function LessonDetails({ lesson }: { lesson: Lesson }) {
   const { speak, stop, isPlaying, playingText } = useSpeech();
@@ -19,6 +20,7 @@ export function LessonDetails({ lesson }: { lesson: Lesson }) {
         <p>{lesson.explanation}</p>
         <div className="rule-formula">{lesson.formula}</div>
       </section>
+      {lesson.grammarSections && <GrammarSections sections={lesson.grammarSections} />}
       {lesson.examples.length > 0 && (
         <section>
           <h4>Примеры с переводом</h4>

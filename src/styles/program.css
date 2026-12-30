@@ -108,6 +108,7 @@
 }
 
 .program-section {
+  min-width: 0;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 12px;

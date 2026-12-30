@@ -53,19 +53,6 @@ const passiveTable: ProgramTable = {
   ],
 };
 
-const pronounsTable: ProgramTable = {
-  headers: ['Кто?\nSubject', 'Кому? Кого?\nObject', 'Чей?\nPossessive'],
-  rows: [
-    ['I — я\n[aɪ] — ай', 'me — мне / меня\n[miː] — ми', 'my — мой / моя\n[maɪ] — май'],
-    ['you — ты / вы\n[juː] — ю', 'you — тебе / вам\n[juː] — ю', 'your — твой / ваш\n[jɔː(r)] — йор'],
-    ['he — он\n[hiː] — хи', 'him — ему / его\n[hɪm] — хим', 'his — его\n[hɪz] — хиз'],
-    ['she — она\n[ʃiː] — ши', 'her — ей / её\n[hɜː(r)] — хёр', 'her — её\n[hɜː(r)] — хёр'],
-    ['it — оно / предмет\n[ɪt] — ит', 'it — ему / его\n[ɪt] — ит', 'its — его / её для предметов\n[ɪts] — итс'],
-    ['we — мы\n[wiː] — уи', 'us — нам / нас\n[ʌs] — ас', 'our — наш\n[ˈaʊə(r)] — ауэр'],
-    ['they — они\n[ðeɪ] — зэй', 'them — им / их\n[ðem] — зэм', 'their — их\n[ðeə(r)] — зээр'],
-  ],
-};
-
 export const getTable = (section: ProgramSection): { table: ProgramTable; before: string; after: string } | null => {
   let table: ProgramTable | null = null;
   let marker = '';
@@ -73,7 +60,6 @@ export const getTable = (section: ProgramSection): { table: ProgramTable; before
   else if (section.title.includes('Continuous')) { table = section.title.includes('Perfect Continuous') ? perfectContinuousTable : continuousTable; marker = 'Время\tВОПРОС'; }
   else if (section.title.includes('Perfect')) { table = perfectTable; marker = 'Время\tВОПРОС'; }
   else if (section.content.includes('Таблица пассивного залога по временам')) { table = passiveTable; marker = 'Время\tФормула'; }
-  else if (section.title === 'Местоимения') return { table: pronounsTable, before: '', after: section.content };
   if (!table || !section.content.includes(marker)) return null;
   const tableStart = section.content.indexOf(marker);
   if (tableStart < 0) return { table, before: section.content, after: '' };

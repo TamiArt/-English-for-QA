@@ -1,3 +1,5 @@
+import type { GrammarSection } from './grammar/types';
+
 export interface Lesson {
   id: number;
   title: string;
@@ -14,6 +16,7 @@ export interface Lesson {
   check?: { question: string; answer: string };
   audioItems?: { label: string; text: string; phonetic: string }[];
   programContent?: string;
+  grammarSections?: GrammarSection[];
 }
 
 export const lessons: Lesson[] = [
