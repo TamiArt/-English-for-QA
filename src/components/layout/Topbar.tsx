@@ -1,6 +1,7 @@
 import { Flame, Menu, Settings, X } from 'lucide-react';
 
 interface TopbarProps {
+  active: string;
   streak: number;
   email: string;
   onAccount: () => void;
@@ -9,6 +10,7 @@ interface TopbarProps {
 }
 
 export const Topbar = ({
+  active,
   streak,
   email,
   onAccount,
@@ -28,19 +30,20 @@ export const Topbar = ({
     </button>
 
     <span className="breadcrumb">
-      Путь обучения <b>/</b> Обзор
+      Путь обучения <b>/</b> {active}
     </span>
 
     <div className="top-actions">
       <span className="streak">
         <Flame size={17} fill="currentColor" />
-        {streak} дня
+        {streak} дн.
       </span>
 
       <button
         className="icon-button"
         type="button"
-        aria-label="Настройки"
+        aria-label="Профиль"
+        onClick={onAccount}
       >
         <Settings size={18} />
       </button>
@@ -49,7 +52,7 @@ export const Topbar = ({
         className="mini-avatar"
         type="button"
         onClick={onAccount}
-        aria-label={email ? `Профиль ${email}` : 'Зарегистрироваться'}
+        aria-label={email ? `Профиль ${email}` : 'Выбрать локальный профиль'}
       >
         {email ? email.slice(0, 1).toUpperCase() : 'A'}
       </button>

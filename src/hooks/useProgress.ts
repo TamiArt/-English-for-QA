@@ -1,31 +1,23 @@
 import { useEffect, useState } from 'react';
-import type { ProgressState } from '../types';
+import { activeStreak, finishLesson, parseProgress, progressKey } from '../lib/progress';
+import { readStorage, writeStorage } from '../lib/storage';
 
-const initial: ProgressState = { xp: 120, streak: 3, completedLessons: [] };
-
+// The component owning this hook is keyed by the selected local profile.
 export const useProgress = (email = '') => {
-  const storageKey = `artami-progress:${email || 'guest'}`;
-  const syncUrl = import.meta.env.VITE_SYNC_URL || 'http://localhost:8787';
-  const loadProgress = () => {
-    const saved = localStorage.getItem(storageKey);
-    if (!saved) return initial;
-    try { return { ...initial, ...JSON.parse(saved) }; } catch { return initial; }
+  const storageKey = progressKey(email);
+  const [progress, setProgress] = useState(() => parseProgress(readStorage(storageKey)));
+  const [storageAvailable, setStorageAvailable] = useState(true);
+
+  useEffect(() => {
+    setStorageAvailable(writeStorage(storageKey, JSON.stringify(progress)));
+  }, [progress, storageKey]);
+
+  const completeLesson = (lessonId: number) =>
+    setProgress((current) => finishLesson(current, lessonId));
+
+  return {
+    progress: { ...progress, streak: activeStreak(progress) },
+    completeLesson,
+    storageAvailable,
   };
-  const [progress, setProgress] = useState<ProgressState>(loadProgress);
-
-  useEffect(() => setProgress(loadProgress()), [email]);
-
-  useEffect(() => {
-    localStorage.setItem(storageKey, JSON.stringify(progress));
-    if (!email) return;
-    fetch(`${syncUrl}/profiles/${encodeURIComponent(email)}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(progress) }).catch(() => undefined);
-  }, [progress, email]);
-
-  useEffect(() => {
-    if (!email) return;
-    fetch(`${syncUrl}/profiles/${encodeURIComponent(email)}`).then((response) => response.ok ? response.json() : null).then((remote) => { if (remote) setProgress({ ...initial, ...remote }); }).catch(() => undefined);
-  }, [email]);
-
-  const completeLesson = (lessonId: number) => setProgress((current) => current.completedLessons.includes(lessonId) ? current : ({ ...current, xp: current.xp + 30, completedLessons: [...current.completedLessons, lessonId] }));
-  return { progress, completeLesson };
 };

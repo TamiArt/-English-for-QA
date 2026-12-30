@@ -28,7 +28,7 @@ export const DictionaryPanel = () => {
     return matchesQuery
       && (level === 'all' || entry.level === level)
       && (category === 'all' || entry.category === category)
-      && (topic === 'all' || entry.topic === topic);
+      && (topic === 'all' || (entry.topic || 'Основное') === topic);
   }), [query, level, category, topic]);
 
   const pageSize = 8;

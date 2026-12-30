@@ -1,5 +1,6 @@
 import lessonSource from '../components/lessons_programm/lesson.txt?raw';
 import type { Lesson } from './lessons';
+import { getLessonExplanation } from './lessonExplanations';
 
 const sectionHeading = /^(Шаг\s+\d+\..+|Тема:.+|Длительные времена.+|Модальные глаголы.+|Модальные слова.+|Условное предложение.+|Глаголы состояния.+|Глаголы действия.+|Глаголы речи.+|Глаголы конструкции.+|Глаголы герундия.+)/;
 const accents = ['coral', 'blue', 'gold', 'mint', 'violet'];
@@ -30,38 +31,6 @@ const getLevel = (content: string): string => {
   return 'A1';
 };
 
-const getCaption = (content: string) => content.split(/\r?\n/).map((line) => line.trim()).find((line) => line.length > 15) || 'Полный конспект темы';
-
-const theoryByTopic = [
-  { match: /Шаг 1\./i, text: 'Главное: сначала запомни названия 26 букв, затем учись видеть их звуки внутри слов. Название буквы и звук буквы — не одно и то же: A = [eɪ], а в cat буква a даёт [æ].' },
-  { match: /Шаг 2\./i, text: 'Главное: читай слово по частям — открытый слог, закрытый слог и частые сочетания букв. Эти правила дают основу чтения, но исключения лучше запоминать вместе с озвучкой.' },
-  { match: /Шаг 3\./i, text: 'Главное: начинаем строить словарный запас маленькими блоками: местоимение + слово, прилагательное + существительное, готовое словосочетание. Не учи слово изолированно.' },
-  { match: /Шаг 4\./i, text: 'Главное: Simple описывает факт, привычку или событие как целое. Для Present используются do/does, для Past — did, а Future строится с will. После do, does и did основной глагол остаётся в форме V1.' },
-  { match: /Шаг 5\./i, text: 'Главное: английское предложение требует понятного порядка слов. Базовая схема: Subject + Verb + Object. Если действия нет и мы описываем состояние, профессию или место, используем to be: I am at home. She is a tester.' },
-  { match: /Шаг 6\./i, text: 'Главное: эта тема расширяет базовый словарь словами о доме, работе, времени, погоде и состояниях. Учи каждое слово вместе с переводом, транскрипцией и коротким примером.' },
-  { match: /Части речи/i, text: 'Главное: каждое слово выполняет роль в предложении. Noun называет предмет или идею, verb — действие или состояние, adjective — признак, pronoun — заменяет существительное. Остальные части речи помогают связывать и уточнять смысл.' },
-  { match: /Perfect Continuous/i, text: 'Главное: Perfect Continuous показывает длительность процесса до определённого момента. Основа: have/has/had/will have + been + V-ing. For показывает длительность, since — момент начала.' },
-  { match: /Continuous/i, text: 'Главное: Continuous показывает процесс в определённый момент. Основа одна: форма to be + V-ing. Меняется только время: am/is/are, was/were или will be.' },
-  { match: /Глаголы состояния/i, text: 'Главное: stative verbs описывают состояние, мнение, чувство или владение, поэтому обычно используются в Simple: I know, I want, I understand. Не ставь их автоматически в Continuous.' },
-  { match: /Глаголы действия/i, text: 'Главное: action verbs называют реальные действия: test, write, build, read. Для процесса они легко переходят в Continuous: I am testing. Для привычки — в Simple: I test every day.' },
-  { match: /Perfect/i, text: 'Главное: Perfect связывает прошлое действие с точкой отсчёта или результатом. Основа: have/has/had/will have + V3. Важно не просто «когда произошло», а что уже получено к нужному моменту.' },
-  { match: /Модальные глаголы/i, text: 'Главное: модальные глаголы показывают возможность, необходимость, совет, разрешение или вероятность. После can, could, must, should, may и might основной глагол обычно идёт без to.' },
-  { match: /Модальные слова/i, text: 'Главное: эти конструкции помогают уточнить степень уверенности и отношение говорящего к действию — от уверенного утверждения до предположения или вежливой просьбы.' },
-  { match: /Условное предложение/i, text: 'Главное: условное предложение состоит из условия и результата. Тип выбирай по смыслу: факт, реальная возможность, нереальная ситуация сейчас или сожаление о прошлом.' },
-  { match: /Глаголы речи/i, text: 'Главное: reported speech передаёт чужие слова или мысли не дословно. Обрати внимание на say, tell, explain и на изменение времени, местоимений и указателей времени.' },
-  { match: /Глаголы конструкции.*Complex Object/i, text: 'Главное: Complex Object и Complex Subject позволяют компактно соединить действие, объект и инфинитив. Сначала распознай конструкцию, затем проверь форму глагола после объекта или пассивной конструкции.' },
-  { match: /Глаголы герундия/i, text: 'Главное: после разных глаголов используется либо V-ing, либо to + V. Учи управление целиком: enjoy reading, avoid making, want to learn, decide to test.' },
-];
-
-const getTheory = (title: string, content: string) => {
-  if (/Глаголы состояния/i.test(title) && /thinking|having lunch|think/i.test(content)) {
-    return 'Главное: некоторые глаголы могут менять поведение в зависимости от смысла. I think = я считаю, но I am thinking = я сейчас обдумываю. I have = владею, а I am having lunch = сейчас обедаю.';
-  }
-
-  const match = theoryByTopic.find((item) => item.match.test(title));
-  return match?.text || 'Главное: изучи правило, затем прочитай примеры и проговори их вслух. Теория должна помогать понять именно эту тему, а не повторять материал соседнего модуля.';
-};
-
 const alphabetSpeech: Record<string, string> = {
   A: 'ay', B: 'bee', C: 'see', D: 'dee', E: 'ee', F: 'ef', G: 'gee', H: 'aitch',
   I: 'eye', J: 'jay', K: 'kay', L: 'el', M: 'em', N: 'en', O: 'oh', P: 'pee',
@@ -89,19 +58,27 @@ const getAudioItems = (content: string, title: string) => {
   }).slice(0, 24);
 };
 
+const getDisplayTitle = (title: string) => {
+  if (title.startsWith('Шаг 1.')) return 'Английский алфавит';
+  if (title.startsWith('Шаг 3.')) return 'Первые слова и фразы';
+  if (title.startsWith('Шаг 4.')) return 'Времена Simple';
+  if (title.startsWith('Шаг 6.')) return 'Базовый словарь';
+  if (title.startsWith('Модальные глаголы')) return 'Модальные глаголы';
+  if (title.startsWith('Условное предложение')) return 'Условные предложения';
+  if (title.startsWith('Тема: Части речи')) return 'Части речи';
+  if (title.startsWith('Тема: Времена группы')) return title.replace('Тема: Времена группы', 'Времена').replace(' (Present, Past, Future)', '');
+  if (title.startsWith('Длительные времена')) return 'Введение в Continuous';
+  return title.replace(/^Шаг \d+\.\s*/, '').replace(/^Тема:\s*/, '');
+};
+
 const parsedLessons: Lesson[] = parseProgram(lessonSource).map((section, index) => ({
   id: index + 1,
-  title: index === 0 ? 'Английский алфавит' : section.title,
-  caption: index === 0 ? 'Алфавит и звуки' : getCaption(section.content),
+  title: getDisplayTitle(section.title),
+  ...getLessonExplanation(section.title),
   level: getLevel(`${section.title} ${section.content}`),
   duration: `${Math.max(12, Math.min(35, Math.round(section.content.length / 180)))} мин`,
   accent: accents[index % accents.length],
   module: index < 6 ? 'Старт · программа' : index < 11 ? 'Грамматический фундамент' : 'Продвинутые конструкции',
-  explanation: getTheory(section.title, section.content),
-  formula: 'Открой карточку, чтобы изучить правило, таблицы, примеры и лексику.',
-  examples: [],
-  practice: 'Пройди весь материал темы и проговори примеры вслух.',
-  tip: 'Используй кнопки озвучивания рядом со словами, где они доступны.',
   audioItems: getAudioItems(section.content, section.title),
   programContent: section.content.trim(),
 }));
@@ -114,11 +91,12 @@ const pronounsLesson: Lesson = {
   duration: '18 мин',
   accent: 'blue',
   module: 'Старт · программа',
-  explanation: 'Местоимения заменяют существительные и показывают лицо, число и роль слова в предложении.',
+  explanation: 'Местоимение заменяет имя или название. Если оно отвечает на вопрос «кто?», используем I, you, he, she, it, we, they. Если действие направлено на кого-то («кого?», «кому?»), выбираем me, you, him, her, it, us, them. Например: She helps me — она помогает мне.',
   formula: 'I / you / he / she / it / we / they · me / him / her / us / them',
   examples: [{ en: 'She helps me. They know us.', ru: 'Она помогает мне. Они знают нас.' }],
-  practice: 'Составь по одному предложению с I, he, she, we и they, затем замени местоимение на object form.',
-  tip: 'После глагола используется object form: help me, tell him, invite us.',
+  practice: 'Составь по одному предложению с I, he, she, we и they, затем составь фразы с me, him, her, us, them.',
+  tip: 'Когда действие направлено на человека, используй me/him/her/us/them: help me — помоги мне.',
+  check: { question: 'Как сказать «Она знает меня»?', answer: 'She knows me.' },
   audioItems: [
     { label: 'I', text: 'I', phonetic: 'ай' }, { label: 'you', text: 'you', phonetic: 'ю' },
     { label: 'he', text: 'he', phonetic: 'хи' }, { label: 'she', text: 'she', phonetic: 'ши' },
@@ -148,7 +126,8 @@ const foundationLessons: Lesson[] = [
       { en: 'The laptop is on the desk.', ru: 'Этот ноутбук на столе (конкретный).' },
     ],
     practice: 'Вставь a, an или the в десять простых предложений о работе и доме.',
-    tip: 'Выбирай a/an по звуку, а не по букве: an hour, но a university.',
+    tip: 'Выбирай a/an по звуку, а не по букве: an hour, но a university. A/an не ставят перед множественным числом и неисчисляемыми словами.',
+    check: { question: 'Как сказать «одно приложение»?', answer: 'an app — app начинается с гласного звука.' },
   },
   {
     id: 101,
@@ -158,7 +137,7 @@ const foundationLessons: Lesson[] = [
     duration: '18 мин',
     accent: 'blue',
     module: 'Старт · программа',
-    explanation: 'Большинство исчисляемых существительных образуют множественное число через -s: test → tests. После -s, -sh, -ch, -x часто добавляется -es: box → boxes. Некоторые формы неправильные: child → children, person → people, man → men. Неисчисляемые слова обычно не получают -s: information, advice, software, equipment.',
+    explanation: 'Исчисляемые слова обозначают то, что можно посчитать: один тест, два теста. Большинство таких существительных образуют множественное число через -s: test → tests. После -s, -sh, -ch, -x часто добавляется -es: box → boxes. Некоторые формы неправильные: child → children, person → people, man → men. Неисчисляемые слова обычно не получают -s: information, advice, software, equipment.',
     formula: 'one test → two tests · much information · many tests',
     examples: [
       { en: 'I have two test cases.', ru: 'У меня два тест-кейса.' },
@@ -166,6 +145,7 @@ const foundationLessons: Lesson[] = [
     ],
     practice: 'Раздели двадцать слов на countable и uncountable и составь по пять предложений.',
     tip: 'Не говори informations или advices. Используй some information / a piece of advice.',
+    check: { question: 'Как сказать «три теста»?', answer: 'three tests — добавляем -s.' },
   },
   {
     id: 102,
@@ -183,6 +163,7 @@ const foundationLessons: Lesson[] = [
     ],
     practice: 'Опиши рабочий стол и тестовый проект через there is/are и have/has.',
     tip: 'There is = «есть/находится», have = «имеет/у кого-то есть».',
+    check: { question: 'Как сказать «В приложении три бага»?', answer: 'There are three bugs in the app.' },
   },
   {
     id: 103,
@@ -192,7 +173,7 @@ const foundationLessons: Lesson[] = [
     duration: '22 мин',
     accent: 'violet',
     module: 'Старт · программа',
-    explanation: 'Английский часто строит вопрос с помощью вспомогательного глагола. Present Simple: Do you work? Does she work? Past Simple: Did you work? С to be: Are you ready? Was he there? Future: Will you test it? Present Perfect: Have you finished? В отрицании тот же помощник получает not: do not, does not, did not, is not, have not.',
+    explanation: 'Вспомогательный глагол — слово-помощник, нужное для вопроса или отрицания. Обычно оно не переводится отдельно. Present Simple: Do you work? Does she work? Past Simple: Did you work? С to be: Are you ready? Was he there? Future: Will you test it? Present Perfect: Have you finished? В отрицании тот же помощник получает not: do not, does not, did not, is not, have not.',
     formula: 'Do/Does + V1 · Did + V1 · Be + subject · Have/Has + V3 · Will + V1',
     examples: [
       { en: 'Did you test the fix?', ru: 'Ты протестировал исправление?' },
@@ -200,6 +181,7 @@ const foundationLessons: Lesson[] = [
     ],
     practice: 'Преврати десять утверждений в вопросы и отрицания.',
     tip: 'Если в предложении уже есть am/is/are/was/were, do/does/did не добавляем.',
+    check: { question: 'Построй вопрос: She works here.', answer: 'Does she work here?' },
   },
   {
     id: 104,
@@ -209,7 +191,7 @@ const foundationLessons: Lesson[] = [
     duration: '24 мин',
     accent: 'coral',
     module: 'Грамматический фундамент',
-    explanation: 'Предлоги лучше учить в готовых сочетаниях: work on a project, work at a company, work from home, interested in testing, responsible for QA. Для сравнения: faster than, more reliable than, the most useful. Неправильные глаголы нельзя строить через -ed: go → went → gone, write → wrote → written, find → found → found.',
+    explanation: 'Предлоги показывают место, время или связь между словами. Их лучше учить в готовых сочетаниях: work on a project, work at a company, work from home, interested in testing, responsible for QA. Для сравнения: faster than, more reliable than, the most useful. Неправильные глаголы нельзя строить через -ed: go → went → gone, write → wrote → written, find → found → found.',
     formula: 'work on · responsible for · interested in · -er + than · more + adjective + than',
     examples: [
       { en: 'This tool is more reliable than the old one.', ru: 'Этот инструмент надёжнее старого.' },
@@ -217,6 +199,7 @@ const foundationLessons: Lesson[] = [
     ],
     practice: 'Выучи десять неправильных глаголов в трёх формах и составь пять сравнений.',
     tip: 'Учи предлог вместе со словом: depend on, look for, listen to, wait for.',
+    check: { question: 'Как сказать «быстрее, чем»?', answer: 'faster than.' },
   },
 ];
 

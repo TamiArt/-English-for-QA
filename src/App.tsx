@@ -18,7 +18,11 @@ export default function App() {
   useTelegram();
 
   const account = useAccount();
-  const { progress, completeLesson } = useProgress(account.email);
+  return <LearningApp key={account.email || 'guest'} account={account} />;
+}
+
+function LearningApp({ account }: { account: ReturnType<typeof useAccount> }) {
+  const { progress, completeLesson, storageAvailable } = useProgress(account.email);
 
   const [active, setActive] = useState('Обзор');
   const [accountOpen, setAccountOpen] = useState(false);
@@ -51,12 +55,10 @@ export default function App() {
       return;
     }
 
-    document
-      .getElementById(target)
-      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (target === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
+    else document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const breadcrumb = active === 'Мой путь' ? 'Мой путь' : active;
   const showDictionary = active === 'Словарь';
   const showProgram = active === 'Программа';
 
@@ -64,6 +66,8 @@ export default function App() {
     <div className="app-shell" id="top">
       <Sidebar
         active={active}
+        email={account.email}
+        onAccount={() => { setMobileMenuOpen(false); setAccountOpen(true); }}
         onNavigate={scrollTo}
         mobileOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
@@ -71,12 +75,15 @@ export default function App() {
 
       <main className="main-content">
         <Topbar
+          active={active}
           streak={progress.streak}
           email={account.email}
           onAccount={() => setAccountOpen(true)}
           onMenu={() => setMobileMenuOpen((open) => !open)}
           menuOpen={mobileMenuOpen}
         />
+
+        {!storageAvailable && <p role="alert">Хранилище браузера недоступно. Прогресс может не сохраниться после обновления страницы.</p>}
 
         {showDictionary ? (
           <Suspense fallback={panelFallback('Загружаем словарь…')}>
@@ -94,6 +101,7 @@ export default function App() {
               completedLessons={progress.completedLessons.length}
               completedLessonIds={progress.completedLessons}
               onComplete={completeLesson}
+              showRoadmap={active === 'Мой путь'}
               onContinue={() => scrollTo('Мой путь', 'roadmap')}
             />
           </Suspense>

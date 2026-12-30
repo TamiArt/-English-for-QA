@@ -16,7 +16,7 @@ const starterDictionary: DictionaryEntry[] = [
 
 const normalize = (value: string) => value.trim().toLocaleLowerCase('ru-RU');
 
-const parseDictionarySource = (source: string, defaultLevel: DictionaryEntry['level']): DictionaryEntry[] => {
+const parseDictionarySource = (source: string, defaultLevel: DictionaryEntry['level'], idOffset: number): DictionaryEntry[] => {
   const records: { text: string; level: DictionaryEntry['level']; block: string }[] = [];
   let currentRecord = '';
   let level: DictionaryEntry['level'] = defaultLevel;
@@ -70,7 +70,7 @@ const parseDictionarySource = (source: string, defaultLevel: DictionaryEntry['le
     const category: DictionaryEntry['category'] = /tech|code|qa|software|digital|office|work|career|program|testing|debug/i.test(`${word} ${record.block}`) ? 'it' : 'general';
 
     parsed.push({
-      id: 1000 + parsed.length,
+      id: idOffset + parsed.length,
       word,
       ipa,
       translation,
@@ -85,8 +85,8 @@ const parseDictionarySource = (source: string, defaultLevel: DictionaryEntry['le
 };
 
 const importedDictionary = [
-  ...parseDictionarySource(dictionarySource, 'A1'),
-  ...parseDictionarySource(advancedDictionarySource, 'B1'),
+  ...parseDictionarySource(dictionarySource, 'A1', 10000),
+  ...parseDictionarySource(advancedDictionarySource, 'B1', 100000),
 ];
 const existingWords = new Set([...starterDictionary, ...extendedVocabulary].map((entry) => normalize(entry.word)));
 

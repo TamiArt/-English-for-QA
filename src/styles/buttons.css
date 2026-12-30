@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Common buttons
+   ========================================================================== */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 12px 17px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  transition: transform .2s ease, opacity .2s ease, background .2s ease;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  color: #fff;
+  background: var(--blue);
+  box-shadow: 0 7px 16px #396bdc2b;
+}
+
+.button-soft {
+  color: var(--blue);
+  background: var(--soft-blue);
+}
+
+.button-ghost {
+  color: var(--muted);
+  background: transparent;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}

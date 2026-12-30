@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
+import { readStorage, writeStorage } from '../lib/storage';
 
 const accountKey = 'artami-account';
 
 export const useAccount = () => {
-  const [email, setEmail] = useState(() => localStorage.getItem(accountKey) || '');
+  const [email, setEmail] = useState(() => readStorage(accountKey) || '');
 
   useEffect(() => {
-    if (email) localStorage.setItem(accountKey, email);
-    else localStorage.removeItem(accountKey);
+    writeStorage(accountKey, email || null);
   }, [email]);
 
   return {

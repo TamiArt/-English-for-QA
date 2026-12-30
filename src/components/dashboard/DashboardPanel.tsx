@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Hero } from './Hero';
 import { PracticeSection } from './PracticeSection';
 import { StatsRow } from './StatsRow';
@@ -7,6 +8,7 @@ import { SectionHeading } from '../ui/SectionHeading';
 import { programLessons } from '../../data/programLessons';
 
 type DashboardPanelProps = {
+  showRoadmap: boolean;
   streak: number;
   xp: number;
   completedLessons: number;
@@ -16,13 +18,19 @@ type DashboardPanelProps = {
 };
 
 export const DashboardPanel = ({
+  showRoadmap,
   streak,
   xp,
   completedLessons,
   completedLessonIds,
   onComplete,
   onContinue,
-}: DashboardPanelProps) => (
+}: DashboardPanelProps) => {
+  useEffect(() => {
+    if (showRoadmap) document.getElementById('roadmap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [showRoadmap]);
+
+  return (
   <>
     <Hero onContinue={onContinue} />
 
@@ -60,3 +68,4 @@ export const DashboardPanel = ({
     </div>
   </>
 );
+};
