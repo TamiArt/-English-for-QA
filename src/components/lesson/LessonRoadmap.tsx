@@ -1,11 +1,9 @@
-import { BookOpen, Check, ChevronDown, ChevronRight, Lock, Play, Star, X } from 'lucide-react';
+import { BookOpen, Check, ChevronDown, ChevronRight, Lock, Star, X } from 'lucide-react';
 import { Fragment, useState } from 'react';
 import type { Lesson } from '../../data/lessons';
-import { useSpeech } from '../../hooks/useSpeech';
 import { Badge3D } from '../ui/Badge3D';
 import { Button } from '../ui/Button';
-import { SpeechButton } from '../ui/SpeechButton';
-import { getTable, ProgramTableView } from './LessonProgramPanel';
+import { LessonDetails } from './LessonDetails';
 
 type LessonRoadmapProps = {
   lessons: Lesson[];
@@ -34,20 +32,6 @@ const LessonCard = ({
   onNext,
   hasNext,
 }: LessonCardProps) => {
-  const { speak, stop, isPlaying, playingText } = useSpeech();
-  const cardTable = lesson.programContent
-    ? getTable({ title: lesson.title, content: lesson.programContent })
-    : null;
-
-  const handleSpeechToggle = (text: string) => {
-    if (playingText === text && isPlaying) {
-      stop();
-      return;
-    }
-
-    speak(text);
-  };
-
   return (
     <article
       className={[
@@ -74,16 +58,6 @@ const LessonCard = ({
         <h3>{lesson.title}</h3>
         <p>{lesson.caption}</p>
 
-        <div className="stars" aria-label={done ? 'Урок выполнен' : 'Урок не завершён'}>
-          {[0, 1, 2].map((star) => (
-            <Star
-              key={star}
-              size={14}
-              fill={done && star < 2 ? 'currentColor' : 'none'}
-            />
-          ))}
-        </div>
-
         {expanded && (
           <>
             <button
@@ -97,67 +71,7 @@ const LessonCard = ({
             </button>
 
             <div className="lesson-detail">
-              {lesson.explanation && <p>{lesson.explanation}</p>}
-
-              {lesson.formula && !lesson.programContent && (
-                <strong>{lesson.formula}</strong>
-              )}
-
-              {lesson.programContent &&
-                (cardTable ? (
-                  <>
-                    {cardTable.before.trim() && (
-                      <pre className="lesson-program-content">
-                        {cardTable.before.trim()}
-                      </pre>
-                    )}
-                    <ProgramTableView table={cardTable.table} />
-                    {cardTable.after.trim() && (
-                      <pre className="lesson-program-content">
-                        {cardTable.after.trim()}
-                      </pre>
-                    )}
-                  </>
-                ) : (
-                  <pre className="lesson-program-content">
-                    {lesson.programContent}
-                  </pre>
-                ))}
-
-              {lesson.audioItems && (
-                <div className="lesson-audio-grid">
-                  <small>Послушай произношение</small>
-                  <div>
-                    {lesson.audioItems.map((item) => (
-                      <SpeechButton
-                        key={item.label}
-                        label={item.label}
-                        phonetic={item.phonetic}
-                        isPlaying={playingText === item.text && isPlaying}
-                        onToggle={() => handleSpeechToggle(item.text)}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {lesson.examples.length > 0 && (
-                <div className="lesson-examples">
-                  {lesson.examples.map((example) => (
-                    <div key={example.en}>
-                      <span>{example.en}</span>
-                      <small>{example.ru}</small>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <p>
-                <b>Практика:</b> {lesson.practice}
-              </p>
-              <p>
-                <b>Подсказка:</b> {lesson.tip}
-              </p>
+              <LessonDetails lesson={lesson} />
 
               {hasNext && (
                 <button className="lesson-next" type="button" onClick={onNext}>
@@ -170,11 +84,22 @@ const LessonCard = ({
       </div>
 
       <div className="lesson-actions">
+        <div className="stars" aria-label={done ? 'Урок выполнен' : 'Урок не завершён'}>
+          {[0, 1, 2].map((star) => (
+            <Star
+              key={star}
+              size={14}
+              fill={done && star < 2 ? 'currentColor' : 'none'}
+            />
+          ))}
+        </div>
+
         <button
           className="lesson-expand"
           type="button"
           onClick={onToggleExpanded}
           aria-expanded={expanded}
+          title={expanded ? 'Скрыть урок' : 'Открыть урок'}
           aria-label={
             (expanded ? 'Скрыть' : 'Открыть') +
             ' содержание урока ' +
@@ -187,8 +112,9 @@ const LessonCard = ({
 
         <Button
           variant={locked ? 'ghost' : done ? 'soft' : 'primary'}
-          disabled={locked}
+          disabled={locked || done}
           onClick={onComplete}
+          title={locked ? 'Сначала заверши предыдущий урок' : done ? 'Урок завершён' : 'Отметить урок завершённым'}
           aria-label={
             locked
               ? 'Урок закрыт'
@@ -202,7 +128,7 @@ const LessonCard = ({
           ) : done ? (
             <Check size={17} />
           ) : (
-            <Play size={16} fill="currentColor" />
+            <Check size={18} />
           )}
         </Button>
       </div>

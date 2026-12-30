@@ -17,4 +17,5 @@ export interface ProgressState {
   xp: number;
   streak: number;
   completedLessons: number[];
+  lastActivityDay: string | null;
 }

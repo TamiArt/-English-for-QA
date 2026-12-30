@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Account modal
+   ========================================================================== */
+
+.account-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #17232b66;
+}
+
+.account-panel {
+  position: relative;
+  width: min(100%, 390px);
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 22px 70px #17232b38;
+}
+
+.account-panel h2 {
+  margin: 9px 0 10px;
+  font: 700 25px 'Space Grotesk', Manrope, sans-serif;
+}
+
+.account-panel p {
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.account-panel form {
+  display: grid;
+  gap: 10px;
+}
+
+.account-panel input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  outline: 0;
+  font-size: 12px;
+}
+
+.account-panel input:focus {
+  border-color: var(--blue);
+}
+
+.account-close {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  background: #fff;
+}
+
+.account-email {
+  display: block;
+  margin: 4px 0 14px;
+  color: var(--blue);
+  font-size: 13px;
+}

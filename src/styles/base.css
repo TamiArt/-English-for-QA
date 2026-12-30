@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+/* ==========================================================================
+   Design tokens / base
+   ========================================================================== */
+
+:root {
+  font-family: Manrope, sans-serif;
+  color: #17232b;
+  background: #f7f8f3;
+  --ink: #17232b;
+  --muted: #748087;
+  --line: #e4e8e3;
+  --blue: #396bdc;
+  --coral: #e97561;
+  --navy: #1a2731;
+  --surface: #ffffff;
+  --soft-blue: #edf2ff;
+  --soft-green: #f8faf7;
+  --content-max: 1220px;
+  --sidebar-width: 246px;
+  --mobile-gutter: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: #f7f8f3;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #8aa7ef;
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}

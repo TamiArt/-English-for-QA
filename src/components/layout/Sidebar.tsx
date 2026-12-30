@@ -9,6 +9,8 @@ const items = [
 
 interface SidebarProps {
   active: string;
+  email: string;
+  onAccount: () => void;
   onNavigate: (label: string, target: string) => void;
   mobileOpen: boolean;
   onClose: () => void;
@@ -16,6 +18,8 @@ interface SidebarProps {
 
 export const Sidebar = ({
   active,
+  email,
+  onAccount,
   onNavigate,
   mobileOpen,
   onClose,
@@ -42,8 +46,8 @@ export const Sidebar = ({
       <div className="profile">
         <div className="avatar">QA</div>
         <div>
-          <strong>Привет, Алекс</strong>
-          <small>Твой уровень · START</small>
+          <strong>{email ? email.split('@')[0] : 'Привет!'}</strong>
+          <small>{email ? 'Локальный профиль' : 'Гость'}</small>
         </div>
       </div>
 
@@ -63,9 +67,9 @@ export const Sidebar = ({
       </nav>
 
       <div className="sidebar-bottom">
-        <button type="button">
+        <button type="button" onClick={onAccount}>
           <Settings size={17} />
-          Настройки
+          Профиль
         </button>
 
         <div className="free-note">

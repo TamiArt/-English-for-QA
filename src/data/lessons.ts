@@ -11,6 +11,7 @@ export interface Lesson {
   examples: { en: string; ru: string }[];
   practice: string;
   tip: string;
+  check?: { question: string; answer: string };
   audioItems?: { label: string; text: string; phonetic: string }[];
   programContent?: string;
 }
