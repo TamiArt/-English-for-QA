@@ -253,8 +253,8 @@
 .lesson-program-content {
   width: 100%;
   max-width: 100%;
-  margin: 14px 0;
-  padding: 18px 19px;
+  margin: 0;
+  padding: 12px 14px;
   border: 1px solid #e2e7e3;
   border-radius: 12px;
   color: #34464f;
@@ -413,6 +413,8 @@
 
 .lesson-explanation {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 16px;
 }
 
@@ -450,18 +452,18 @@
   background: var(--soft-green);
 }
 
-.lesson-check summary,
-.lesson-reference summary {
+.lesson-check summary {
   cursor: pointer;
   font-weight: 700;
   color: var(--blue);
   padding: 8px 0;
 }
 
-.lesson-reference {
+.lesson-theory {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
-  border-top: 1px solid var(--line);
-  padding-top: 8px;
+  gap: 10px;
 }
 
 .lesson-explanation .lesson-examples {

@@ -1,6 +1,11 @@
 import lessonSource from '../components/lessons_programm/lesson.txt?raw';
 import type { Lesson } from './lessons';
 import { getLessonExplanation } from './lessonExplanations';
+import { pronounSections } from './grammar/pronouns';
+import { prepositionSections } from './grammar/prepositions';
+import { comparisonAndVerbSections } from './grammar/comparisonAndVerbs';
+import { nounSections } from './grammar/nouns';
+import { articleSections, existenceSections, auxiliarySections } from './grammar/foundation';
 
 const sectionHeading = /^(Шаг\s+\d+\..+|Тема:.+|Длительные времена.+|Модальные глаголы.+|Модальные слова.+|Условное предложение.+|Глаголы состояния.+|Глаголы действия.+|Глаголы речи.+|Глаголы конструкции.+|Глаголы герундия.+)/;
 const accents = ['coral', 'blue', 'gold', 'mint', 'violet'];
@@ -86,13 +91,14 @@ const parsedLessons: Lesson[] = parseProgram(lessonSource).map((section, index) 
 const pronounsLesson: Lesson = {
   id: 4,
   title: 'Местоимения',
-  caption: 'Кто выполняет действие и кому оно адресовано',
+  caption: 'Личные, притяжательные и возвратные формы',
   level: 'A1',
-  duration: '18 мин',
+  duration: '25 мин',
   accent: 'blue',
   module: 'Старт · программа',
-  explanation: 'Местоимение заменяет имя или название. Если оно отвечает на вопрос «кто?», используем I, you, he, she, it, we, they. Если действие направлено на кого-то («кого?», «кому?»), выбираем me, you, him, her, it, us, them. Например: She helps me — она помогает мне.',
-  formula: 'I / you / he / she / it / we / they · me / him / her / us / them',
+  explanation: 'Местоимение заменяет название человека или предмета, чтобы не повторять его. Как в русском «я — меня — мой — себя», в английском форма зависит от роли: I — кто действует, me — кого или кому, my/mine — чей, myself — себя или сам.',
+  formula: 'I → me → my → mine → myself',
+  grammarSections: pronounSections,
   examples: [{ en: 'She helps me. They know us.', ru: 'Она помогает мне. Они знают нас.' }],
   practice: 'Составь по одному предложению с I, he, she, we и they, затем составь фразы с me, him, her, us, them.',
   tip: 'Когда действие направлено на человека, используй me/him/her/us/them: help me — помоги мне.',
@@ -113,13 +119,14 @@ const pronounsLesson: Lesson = {
 const foundationLessons: Lesson[] = [
   {
     id: 100,
+    grammarSections: articleSections,
     title: 'Артикли a / an / the',
     caption: 'Как сказать «какой-то» и «конкретный»',
     level: 'A1',
     duration: '18 мин',
     accent: 'gold',
     module: 'Старт · программа',
-    explanation: 'Артикль стоит перед существительным и помогает понять, говорим ли мы об одном предмете вообще или о конкретном предмете. A используется перед согласным звуком: a tester. An — перед гласным звуком: an app. The — когда предмет уже известен или конкретен: the tester, the app we discussed.',
+    explanation: 'Артикль — маленькое слово перед названием предмета. В русском его нет: a/an означает «какой-то один», the — «этот, конкретный». Ставь a/an только перед одним исчисляемым предметом, the — когда понятно, о чём речь.',
     formula: 'a + согласный звук · an + гласный звук · the + конкретный предмет',
     examples: [
       { en: 'I need a laptop.', ru: 'Мне нужен ноутбук (любой подходящий).' },
@@ -131,31 +138,33 @@ const foundationLessons: Lesson[] = [
   },
   {
     id: 101,
+    grammarSections: nounSections,
     title: 'Множественное число и countable / uncountable',
     caption: 'Один предмет, несколько предметов и неисчисляемые слова',
     level: 'A1',
-    duration: '18 мин',
+    duration: '30 мин',
     accent: 'blue',
     module: 'Старт · программа',
-    explanation: 'Исчисляемые слова обозначают то, что можно посчитать: один тест, два теста. Большинство таких существительных образуют множественное число через -s: test → tests. После -s, -sh, -ch, -x часто добавляется -es: box → boxes. Некоторые формы неправильные: child → children, person → people, man → men. Неисчисляемые слова обычно не получают -s: information, advice, software, equipment.',
-    formula: 'one test → two tests · much information · many tests',
+    explanation: 'Исчисляемое можно посчитать по одному: one flower, two flowers — один цветок, два цветка. Неисчисляемое называем как массу или понятие: water, information; без a/an и обычно без -s. Считай стаканы воды, а не воду: two glasses of water. Для количества выбирай many или much.',
+    formula: 'a flower → two flowers · many flowers · much water · a lot of flowers / water',
     examples: [
       { en: 'I have two test cases.', ru: 'У меня два тест-кейса.' },
       { en: 'We need more information.', ru: 'Нам нужно больше информации.' },
     ],
-    practice: 'Раздели двадцать слов на countable и uncountable и составь по пять предложений.',
+    practice: 'Раздели слова на две группы: flower, water, advice, bug, equipment, book, milk, test. Затем составь предложения с many, much, some и a lot of.',
     tip: 'Не говори informations или advices. Используй some information / a piece of advice.',
-    check: { question: 'Как сказать «три теста»?', answer: 'three tests — добавляем -s.' },
+    check: { question: 'Как сказать «три теста и немного информации»?', answer: 'three tests and some information — tests во множественном числе, information без -s.' },
   },
   {
     id: 102,
+    grammarSections: existenceSections,
     title: 'There is / There are и have / has',
     caption: 'Как сказать, что что-то существует или принадлежит кому-то',
     level: 'A1',
     duration: '18 мин',
     accent: 'mint',
     module: 'Старт · программа',
-    explanation: 'There is/are сообщает, что где-то что-то есть: There is a bug in the app. There are three bugs. Have/has говорит о владении или наличии: I have a laptop. She has a task. Вопросы: Is there...? Are there...? Do you have...? Does she have...?',
+    explanation: 'There is/are — способ сказать «где-то что-то есть». There is a book — есть книга; there are two books — есть две книги. Have/has — «у кого-то есть»: I have a book. Выбирай первое для наличия в месте, второе для принадлежности.',
     formula: 'There is + one · There are + many · I/you/we/they have · he/she/it has',
     examples: [
       { en: 'There is a problem in production.', ru: 'В продакшене есть проблема.' },
@@ -167,13 +176,14 @@ const foundationLessons: Lesson[] = [
   },
   {
     id: 103,
+    grammarSections: auxiliarySections,
     title: 'Вопросы, отрицания и вспомогательные глаголы',
     caption: 'Do, does, did, be, have и will',
     level: 'A1',
     duration: '22 мин',
     accent: 'violet',
     module: 'Старт · программа',
-    explanation: 'Вспомогательный глагол — слово-помощник, нужное для вопроса или отрицания. Обычно оно не переводится отдельно. Present Simple: Do you work? Does she work? Past Simple: Did you work? С to be: Are you ready? Was he there? Future: Will you test it? Present Perfect: Have you finished? В отрицании тот же помощник получает not: do not, does not, did not, is not, have not.',
+    explanation: 'В английском для вопросов и отрицаний часто нужны слова-помощники, которых нет в русском. Do/does/did помогают обычному глаголу, а be, have (в Perfect), will и модальные глаголы сами выполняют эту роль. Для вопроса переставь помощник перед «кто», для отрицания добавь not.',
     formula: 'Do/Does + V1 · Did + V1 · Be + subject · Have/Has + V3 · Will + V1',
     examples: [
       { en: 'Did you test the fix?', ru: 'Ты протестировал исправление?' },
@@ -186,18 +196,19 @@ const foundationLessons: Lesson[] = [
   {
     id: 104,
     title: 'Предлоги, сравнение и частые неправильные глаголы',
-    caption: 'Маленькие слова, которые сильно меняют смысл',
+    caption: 'IN / ON / AT, движение, степени сравнения, 30 глаголов',
     level: 'A2',
-    duration: '24 мин',
+    duration: '45 мин',
     accent: 'coral',
     module: 'Грамматический фундамент',
-    explanation: 'Предлоги показывают место, время или связь между словами. Их лучше учить в готовых сочетаниях: work on a project, work at a company, work from home, interested in testing, responsible for QA. Для сравнения: faster than, more reliable than, the most useful. Неправильные глаголы нельзя строить через -ed: go → went → gone, write → wrote → written, find → found → found.',
-    formula: 'work on · responsible for · interested in · -er + than · more + adjective + than',
+    explanation: 'Предлоги — маленькие слова, которые показывают где, когда, куда или с чем связано действие: in the room — в комнате, on Monday — в понедельник. Степени сравнения помогают сказать «быстрее» и «самый быстрый». Неправильные глаголы меняют форму в прошлом не по обычному правилу: go → went.',
+    formula: 'IN — период/внутри · ON — день/поверхность · AT — точка/момент',
+    grammarSections: [...prepositionSections, ...comparisonAndVerbSections],
     examples: [
       { en: 'This tool is more reliable than the old one.', ru: 'Этот инструмент надёжнее старого.' },
       { en: 'I am responsible for regression testing.', ru: 'Я отвечаю за регрессионное тестирование.' },
     ],
-    practice: 'Выучи десять неправильных глаголов в трёх формах и составь пять сравнений.',
+    practice: 'Выполни задания в пяти разделах. Затем выбери 10 неправильных глаголов и составь с ними предложения в Present Simple, Past Simple и Present Perfect.',
     tip: 'Учи предлог вместе со словом: depend on, look for, listen to, wait for.',
     check: { question: 'Как сказать «быстрее, чем»?', answer: 'faster than.' },
   },
