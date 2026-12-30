@@ -18,7 +18,7 @@ export function GrammarReferenceTable({ table }: { table: GrammarTable }) {
   const needsScroll = layout === 'wide' || layout === 'medium';
   return (
     <div className="grammar-table-block">
-      <h5 id={id} className="grammar-table-title">{table.title}</h5>
+      <h6 id={id} className="grammar-table-title">{table.title}</h6>
       {needsScroll && <p className="grammar-scroll-hint">На узком экране прокручивай таблицу вправо.</p>}
       <div className="grammar-table-scroll" role="region" aria-labelledby={id} tabIndex={0}>
         <table className={`grammar-table grammar-table--${layout}`} aria-labelledby={id}>
@@ -52,6 +52,8 @@ function Block({ block }: { block: GrammarBlock }) {
   switch (block.kind) {
     case 'text':
       return <p className="grammar-text">{block.text}</p>;
+    case 'list':
+      return <ul className="grammar-list">{block.items.map((item) => <li key={item}>{item}</li>)}</ul>;
     case 'rule':
       return <div className="rule-formula">{block.text}</div>;
     case 'table':
@@ -89,10 +91,15 @@ export function GrammarSections({ sections }: { sections: GrammarSection[] }) {
     <div className="grammar-sections">
       {sections.map(({ title, blocks }) => (
         <section className="grammar-section" key={title}>
-          <h4>{title}</h4>
-          {blocks.map((block, index) => <Block key={index} block={block} />)}
+          <h5 className="grammar-section-title">{title}</h5>
+          {blocks.filter((block) => block.kind !== 'checks').map((block, index) => <Block key={index} block={block} />)}
         </section>
       ))}
     </div>
   );
+}
+
+export function GrammarPractice({ sections }: { sections: GrammarSection[] }) {
+  const items = sections.flatMap(({ blocks }) => blocks.flatMap((block) => block.kind === 'checks' ? block.items : []));
+  return items.length > 0 ? <Block block={{ kind: 'checks', items }} /> : null;
 }

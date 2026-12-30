@@ -1,12 +1,11 @@
 import type { Lesson } from '../../data/lessons';
 import { useSpeech } from '../../hooks/useSpeech';
 import { SpeechButton } from '../ui/SpeechButton';
-import { getTable, ProgramTableView } from './ProgramTable';
-import { GrammarSections } from './GrammarSections';
+import { GrammarPractice } from './GrammarSections';
+import { LessonTheory } from './LessonTheory';
 
 export function LessonDetails({ lesson }: { lesson: Lesson }) {
   const { speak, stop, isPlaying, playingText } = useSpeech();
-  const formatted = lesson.programContent ? getTable({ title: lesson.title, content: lesson.programContent }) : null;
 
   const toggleSpeech = (text: string) => {
     if (isPlaying && playingText === text) stop();
@@ -15,12 +14,12 @@ export function LessonDetails({ lesson }: { lesson: Lesson }) {
 
   return (
     <div className="lesson-explanation">
+      <LessonTheory lesson={lesson} />
       <section>
         <h4>Правило простыми словами</h4>
         <p>{lesson.explanation}</p>
         <div className="rule-formula">{lesson.formula}</div>
       </section>
-      {lesson.grammarSections && <GrammarSections sections={lesson.grammarSections} />}
       {lesson.examples.length > 0 && (
         <section>
           <h4>Примеры с переводом</h4>
@@ -47,6 +46,7 @@ export function LessonDetails({ lesson }: { lesson: Lesson }) {
             <details><summary>Проверить ответ</summary><p>{lesson.check.answer}</p></details>
           </div>
         )}
+        {lesson.grammarSections && <GrammarPractice sections={lesson.grammarSections} />}
       </section>
       {!!lesson.audioItems?.length && (
         <div className="lesson-audio-grid">
@@ -58,13 +58,6 @@ export function LessonDetails({ lesson }: { lesson: Lesson }) {
             ))}
           </div>
         </div>
-      )}
-      {lesson.programContent && (
-        <details className="lesson-reference">
-          <summary>Подробный конспект и таблицы</summary>
-          {formatted && <ProgramTableView table={formatted.table} />}
-          <pre className="lesson-program-content">{lesson.programContent}</pre>
-        </details>
       )}
     </div>
   );

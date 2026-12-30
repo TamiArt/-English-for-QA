@@ -4,15 +4,16 @@
 
 .hero {
   display: flex;
-  min-height: 340px;
+  min-height: 0;
   align-items: center;
   justify-content: space-between;
-  gap: 30px;
-  padding: 50px 4% 30px 0;
+  gap: clamp(16px, 3vw, 32px);
+  padding: 22px 0 18px;
 }
 
 .hero-copy {
   min-width: 0;
+  flex: 1 1 420px;
 }
 
 .eyebrow {
@@ -30,43 +31,54 @@ h1 {
   letter-spacing: -2.8px;
 }
 
+.hero h1 {
+  margin: 9px 0 10px;
+  font: 600 clamp(27px, 3vw, 40px) / 1.12 'Space Grotesk', Manrope, sans-serif;
+  letter-spacing: -1.5px;
+  text-wrap: balance;
+}
+
 h1 i {
   color: var(--coral);
   font-style: normal;
 }
 
 .hero-copy > p {
-  max-width: 435px;
-  margin-bottom: 25px;
+  max-width: 500px;
+  margin: 0 0 14px;
   color: var(--muted);
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.5;
 }
 
 .hero-orbit {
   position: relative;
-  width: 310px;
-  height: 250px;
-  flex: 0 0 310px;
-  margin-right: 5%;
+  width: 260px;
+  height: 166px;
+  flex: 0 0 260px;
+  margin: 0 8px;
 }
 
 .orbit-ring {
   position: absolute;
-  inset: 30px 2px;
+  inset: 25px 2px;
   border: 1px dashed #d4dcd7;
   border-radius: 50%;
   transform: rotate(-17deg);
 }
 
 .ring-two {
-  inset: 7px 37px;
+  inset: 10px 44px;
   transform: rotate(63deg);
 }
 
 .orbit-core {
   position: absolute;
-  inset: 69px 91px;
+  width: 106px;
+  height: 106px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -79,7 +91,7 @@ h1 i {
 
 .orbit-core span {
   color: #eaa18e;
-  font: 700 30px 'Space Grotesk', Manrope, sans-serif;
+  font: 700 24px 'Space Grotesk', Manrope, sans-serif;
 }
 
 .orbit-core strong {
@@ -98,7 +110,7 @@ h1 i {
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 9px 11px;
+  padding: 7px 9px;
   border: 1px solid #e5e8e1;
   border-radius: 10px;
   color: var(--muted);
@@ -117,13 +129,13 @@ h1 i {
 }
 
 .note-one {
-  top: 28px;
-  left: -15px;
+  top: 2px;
+  left: 0;
 }
 
 .note-two {
-  right: -10px;
-  bottom: 27px;
+  right: 0;
+  bottom: 2px;
 }
 
 .note-two svg {
@@ -133,8 +145,8 @@ h1 i {
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 13px;
-  margin-bottom: 64px;
+  gap: 10px;
+  margin-bottom: 28px;
 }
 
 .stat-card {
@@ -142,7 +154,7 @@ h1 i {
   grid-template-columns: 32px minmax(0, 1fr);
   align-items: center;
   column-gap: 11px;
-  padding: 18px 20px;
+  padding: 11px 14px;
   border: 1px solid transparent;
   border-radius: 13px;
 }
@@ -155,7 +167,7 @@ h1 i {
 }
 
 .stat-card strong {
-  font: 700 25px 'Space Grotesk', Manrope, sans-serif;
+  font: 700 22px 'Space Grotesk', Manrope, sans-serif;
 }
 
 .stat-icon {

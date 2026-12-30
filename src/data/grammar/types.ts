@@ -18,6 +18,7 @@ export interface GrammarTable {
 
 export type GrammarBlock =
   | { kind: 'text'; text: string }
+  | { kind: 'list'; items: string[] }
   | { kind: 'rule'; text: string }
   | { kind: 'table'; table: GrammarTable }
   | { kind: 'image'; src: string; alt: string; caption: string }

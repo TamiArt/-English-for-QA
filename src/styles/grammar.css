@@ -16,10 +16,11 @@
   border-top: 1px solid var(--line);
 }
 
-.grammar-section h4 {
-  font-size: 17px;
+.grammar-section-title {
+  font-size: 15px;
   line-height: 1.35;
-  margin-bottom: 0;
+  color: var(--ink);
+  margin: 0;
 }
 
 .grammar-text,
@@ -235,7 +236,20 @@
     font-size: 9px;
   }
 
-  .grammar-section h4 {
+  .grammar-section-title {
     font-size: 16px;
   }
+}
+
+.grammar-list {
+  margin: 0;
+  padding-left: 22px;
+  color: #34464f;
+  font-size: 14px;
+  line-height: 1.65;
+  display: grid;
+  gap: 3px;
+}
+.grammar-checks {
+  margin-top: 12px;
 }
