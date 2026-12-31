@@ -87,7 +87,14 @@ export function AudioTextbook({ onClose, startLessonId }: { onClose: () => void;
         <label>Скорость<select value={rate} onChange={(event) => { const next = Number(event.target.value); setRate(next); reader.setRate(next); }}>
           <option value={0.75}>0,75×</option><option value={1}>1×</option><option value={1.2}>1,2×</option><option value={1.4}>1,4×</option>
         </select></label>
+        <label>Русский голос<select value={voiceURI} onChange={(event) => setVoiceURI(event.target.value)}>
+          <option value="">Автовыбор — лучший доступный</option>
+          {russianVoices.map((voice, index) => <option key={voice.voiceURI} value={voice.voiceURI}>{index + 1}. {voice.name} ({voice.lang})</option>)}
+        </select></label>
       </div>
+      {russianVoices.length === 0
+        ? <p className="audio-note" role="status">Русские голоса не обнаружены. Установи русский голос в настройках устройства или браузера; список обновится автоматически.</p>
+        : <p className="audio-note">Доступно русских голосов: {russianVoices.length} из 5. Выбор применяется только к русским фрагментам; английские примеры сохраняют английское произношение.</p>}
       <div className="audio-now">
         <small>{statuses[state.status]} · урок {lessonIndex + 1} из {lessons.length}</small>
         <strong>{lesson?.title}</strong>
