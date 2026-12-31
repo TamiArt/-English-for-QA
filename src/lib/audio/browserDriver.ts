@@ -2,7 +2,7 @@ import { claimSpeech, ownsSpeech, releaseSpeech } from '../speechOwner';
 import { makeUtterance, speechAvailable } from '../speechVoice';
 import type { ReaderDriver } from './reader';
 
-export function createBrowserReaderDriver(): ReaderDriver {
+export function createBrowserReaderDriver(getRussianVoiceURI: () => string = () => ''): ReaderDriver {
   let token: symbol | null = null;
   let utterance: SpeechSynthesisUtterance | null = null;
   return {
@@ -10,7 +10,7 @@ export function createBrowserReaderDriver(): ReaderDriver {
       if (!speechAvailable()) { onError('Этот браузер не поддерживает синтез речи. Открой приложение в другом браузере.'); return; }
       const current = claimSpeech(() => { token = null; utterance = null; onInterrupt(); });
       token = current;
-      utterance = makeUtterance(chunk.text, chunk.lang, rate);
+      utterance = makeUtterance(chunk.text, chunk.lang, rate, getRussianVoiceURI());
       const finish = (error?: string) => {
         if (!ownsSpeech(current)) return;
         releaseSpeech(current, false);

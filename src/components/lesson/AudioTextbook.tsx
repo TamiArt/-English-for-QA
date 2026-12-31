@@ -4,7 +4,7 @@ import { programLessons } from '../../data/programLessons';
 import { buildNarration, type ReadingMode } from '../../lib/audio/narration';
 import { AudioReader, type ReaderState } from '../../lib/audio/reader';
 import { createBrowserReaderDriver } from '../../lib/audio/browserDriver';
-import { speechAvailable } from '../../lib/speechVoice';
+import { rankRussianVoices, speechAvailable } from '../../lib/speechVoice';
 import { useKeepScreenAwake } from '../../hooks/useKeepScreenAwake';
 
 const allModules = [...new Set(programLessons.map(({ module }) => module))];
@@ -13,11 +13,15 @@ export function AudioTextbook({ onClose, startLessonId }: { onClose: () => void;
   const [module, setModule] = useState('all');
   const [mode, setMode] = useState<ReadingMode>('rules');
   const [rate, setRate] = useState(1);
+  const [voiceURI, setVoiceURI] = useState('');
+  const voiceURIRef = useRef(voiceURI);
+  voiceURIRef.current = voiceURI;
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [keepAwake, setKeepAwake] = useState(false);
   const [state, setState] = useState<ReaderState>({ index: 0, status: 'idle' });
   const requestedId = useRef(startLessonId);
   const previousStart = useRef(startLessonId);
-  const [reader] = useState(() => new AudioReader(createBrowserReaderDriver(), setState));
+  const [reader] = useState(() => new AudioReader(createBrowserReaderDriver(() => voiceURIRef.current), setState));
   const lessons = useMemo(() => module === 'all' ? programLessons : programLessons.filter((lesson) => lesson.module === module), [module]);
   const queue = useMemo(() => buildNarration(lessons, mode), [lessons, mode]);
   const chunk = queue[state.index] ?? queue[0];
@@ -25,7 +29,16 @@ export function AudioTextbook({ onClose, startLessonId }: { onClose: () => void;
   const lessonIndex = lessons.findIndex(({ id }) => id === lesson?.id);
   const playing = state.status === 'playing';
   const supported = speechAvailable();
+  const russianVoices = useMemo(() => rankRussianVoices(voices), [voices]);
   const wakeMessage = useKeepScreenAwake(keepAwake && playing);
+
+  useEffect(() => {
+    if (!supported) return;
+    const refreshVoices = () => setVoices(window.speechSynthesis.getVoices());
+    refreshVoices();
+    window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
+    return () => window.speechSynthesis.removeEventListener('voiceschanged', refreshVoices);
+  }, [supported]);
 
   useEffect(() => {
     if (previousStart.current !== startLessonId) {
@@ -74,7 +87,14 @@ export function AudioTextbook({ onClose, startLessonId }: { onClose: () => void;
         <label>Скорость<select value={rate} onChange={(event) => { const next = Number(event.target.value); setRate(next); reader.setRate(next); }}>
           <option value={0.75}>0,75×</option><option value={1}>1×</option><option value={1.2}>1,2×</option><option value={1.4}>1,4×</option>
         </select></label>
+        <label>Русский голос<select value={voiceURI} onChange={(event) => setVoiceURI(event.target.value)}>
+          <option value="">Автовыбор — лучший доступный</option>
+          {russianVoices.map((voice, index) => <option key={voice.voiceURI} value={voice.voiceURI}>{index + 1}. {voice.name} ({voice.lang})</option>)}
+        </select></label>
       </div>
+      {russianVoices.length === 0
+        ? <p className="audio-note" role="status">Русские голоса не обнаружены. Установи русский голос в настройках устройства или браузера; список обновится автоматически.</p>
+        : <p className="audio-note">Доступно русских голосов: {russianVoices.length} из 5. Выбор применяется только к русским фрагментам; английские примеры сохраняют английское произношение.</p>}
       <div className="audio-now">
         <small>{statuses[state.status]} · урок {lessonIndex + 1} из {lessons.length}</small>
         <strong>{lesson?.title}</strong>
