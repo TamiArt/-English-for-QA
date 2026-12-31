@@ -4,7 +4,7 @@ import { programLessons } from '../../data/programLessons';
 import { buildNarration, type ReadingMode } from '../../lib/audio/narration';
 import { AudioReader, type ReaderState } from '../../lib/audio/reader';
 import { createBrowserReaderDriver } from '../../lib/audio/browserDriver';
-import { speechAvailable } from '../../lib/speechVoice';
+import { rankRussianVoices, speechAvailable } from '../../lib/speechVoice';
 import { useKeepScreenAwake } from '../../hooks/useKeepScreenAwake';
 
 const allModules = [...new Set(programLessons.map(({ module }) => module))];
@@ -13,11 +13,15 @@ export function AudioTextbook({ onClose, startLessonId }: { onClose: () => void;
   const [module, setModule] = useState('all');
   const [mode, setMode] = useState<ReadingMode>('rules');
   const [rate, setRate] = useState(1);
+  const [voiceURI, setVoiceURI] = useState('');
+  const voiceURIRef = useRef(voiceURI);
+  voiceURIRef.current = voiceURI;
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [keepAwake, setKeepAwake] = useState(false);
   const [state, setState] = useState<ReaderState>({ index: 0, status: 'idle' });
   const requestedId = useRef(startLessonId);
   const previousStart = useRef(startLessonId);
-  const [reader] = useState(() => new AudioReader(createBrowserReaderDriver(), setState));
+  const [reader] = useState(() => new AudioReader(createBrowserReaderDriver(() => voiceURIRef.current), setState));
   const lessons = useMemo(() => module === 'all' ? programLessons : programLessons.filter((lesson) => lesson.module === module), [module]);
   const queue = useMemo(() => buildNarration(lessons, mode), [lessons, mode]);
   const chunk = queue[state.index] ?? queue[0];
@@ -25,7 +29,16 @@ export function AudioTextbook({ onClose, startLessonId }: { onClose: () => void;
   const lessonIndex = lessons.findIndex(({ id }) => id === lesson?.id);
   const playing = state.status === 'playing';
   const supported = speechAvailable();
+  const russianVoices = useMemo(() => rankRussianVoices(voices), [voices]);
   const wakeMessage = useKeepScreenAwake(keepAwake && playing);
+
+  useEffect(() => {
+    if (!supported) return;
+    const refreshVoices = () => setVoices(window.speechSynthesis.getVoices());
+    refreshVoices();
+    window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
+    return () => window.speechSynthesis.removeEventListener('voiceschanged', refreshVoices);
+  }, [supported]);
 
   useEffect(() => {
     if (previousStart.current !== startLessonId) {
