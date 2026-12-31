@@ -14,7 +14,7 @@ test('Russian voice selection ranks only Russian voices and exposes at most five
       { name: 'Russian Voice 4', lang: 'ru-RU', voiceURI: 'ru4', default: false },
       { name: 'Russian Voice 5', lang: 'ru-RU', voiceURI: 'ru5', default: false },
       { name: 'Russian Voice 6', lang: 'ru-RU', voiceURI: 'ru6', default: false },
-    ] as SpeechSynthesisVoice[];
+    ];
     const ranked = rankRussianVoices(voices);
     assert.equal(ranked.length, 5);
     assert.equal(ranked[0].voiceURI, 'ru2');
