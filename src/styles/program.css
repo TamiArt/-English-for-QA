@@ -173,3 +173,11 @@
   overflow-wrap: anywhere;
   word-break: break-word;
 }
+
+/* Same inner breathing room for theory, rules and practice in expanded cards. */
+.program-body {
+  min-width: 0;
+  padding: clamp(14px, 2.4vw, 24px);
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}

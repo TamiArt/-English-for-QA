@@ -1,4 +1,4 @@
-import { Flame, Menu, Settings, X } from 'lucide-react';
+import { Flame, Headphones, Menu, Settings, X } from 'lucide-react';
 
 interface TopbarProps {
   active: string;
@@ -7,6 +7,8 @@ interface TopbarProps {
   onAccount: () => void;
   onMenu: () => void;
   menuOpen: boolean;
+  onAudio: () => void;
+  audioOpen: boolean;
 }
 
 export const Topbar = ({
@@ -16,6 +18,8 @@ export const Topbar = ({
   onAccount,
   onMenu,
   menuOpen,
+  onAudio,
+  audioOpen,
 }: TopbarProps) => (
   <header className="topbar">
     <button
@@ -34,6 +38,7 @@ export const Topbar = ({
     </span>
 
     <div className="top-actions">
+      <button className="audio-entry" type="button" onClick={onAudio} aria-expanded={audioOpen} aria-controls={audioOpen ? "audio-textbook" : undefined} aria-label="Открыть аудиоучебник"><Headphones size={18} /><span>Аудиоучебник</span></button>
       <span className="streak">
         <Flame size={17} fill="currentColor" />
         {streak} дн.
